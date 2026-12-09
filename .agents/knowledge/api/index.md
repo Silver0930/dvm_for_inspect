@@ -1,5 +1,5 @@
-# DVM 接口索引
+# 融合算子优化的 API 索引
 
-| 接口 | 使用说明 |
-| --- | --- |
-| [`k.tile(start, end, num=0, factor=0)`](vector-tiling.md) | 为普通 Vector kernel 指定逻辑分块。说明适用场景、轴和块长的设置方法，以及如何对照默认分块验证收益。 |
+- [输入加载](input-loads.md)：用 `view_load` 读取规则布局，或用 `gather_load` 按索引读取。
+- [融合算术与高精度除法](fused-arithmetic.md)：选择 FMA、FMS、Axpy 或除法接口，核对精度和设备条件。
+- [Vector 显式分块](vector-tiling.md)：默认分块并行度偏低时，选择 `k.tile` 的轴和块长。
