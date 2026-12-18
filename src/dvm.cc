@@ -1355,7 +1355,6 @@ NDObject *Kernel::Load(void *addr, IntArrayRef *shape, DataType type) {
 
 NDObject *Kernel::GlobalAccess(void *addr, IntArrayRef *shape, DataType type) {
   auto obj = new NDGlobalAccess(addr, shape, type);
-  kernel_->Append(obj);
   return obj;
 }
 
