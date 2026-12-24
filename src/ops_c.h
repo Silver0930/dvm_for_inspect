@@ -32,7 +32,6 @@ class NDMultiLoad : public NDLoad {
   uint64_t Emit(VectorKernel &k) override;
   NDObject *Clone(CloneHelper &h) override;
   void Dump(bool verbose, std::ostringstream &oss) override;
-  void Inspect(Inspector &sp) override;
 
   // uint32_t multi_size_{1}; // only support up to 1023(2^10)
   uint64_t gap_{0};
@@ -95,7 +94,6 @@ class ReduceScatterOp : public CommOp {
   ~ReduceScatterOp() override;
   void Normalize(std::vector<NDObject *> &run_ops) override;
   void Dump(bool verbose, std::ostringstream &oss) override;
-  void Inspect(Inspector &sp) override;
   void Tile(const TileParam &tp) override;
   uint64_t Emit(VectorKernel &k) override;
   NDObject *Clone(CloneHelper &h) override;
@@ -117,10 +115,8 @@ class AllReduceOpBase : public CommOp {
   AllReduceOpBase(int op_type, NDObject *input, const Communicator *comm);
   void Normalize(std::vector<NDObject *> &run_ops) override;
   void Dump(bool verbose, std::ostringstream &oss) override;
-  void Inspect(Inspector &sp) override;
 
  protected:
-  int op_type_;
   bool use_twoshot_{false};
   vSimdInsnID insn_id_;
 };
@@ -144,7 +140,6 @@ class AllGatherOp : public CommOp {
   uint64_t Emit(VectorKernel &k) override;
   NDObject *Clone(CloneHelper &h) override;
   void Dump(bool verbose, std::ostringstream &oss) override;
-  void Inspect(Inspector &sp) override;
 
   static void TileCollect(NDObject *op, TileInfo &info);
   static void FoldProp(NDObject *op, PropRange &range);
